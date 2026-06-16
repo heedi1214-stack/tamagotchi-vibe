@@ -15,11 +15,11 @@ const STORAGE_KEY = 'office-hamjji-state-v2';
 const CLOCK_KEY = 'office-hamjji-clock-v2';
 
 const rankVisuals = {
-  인턴: { src: './assets/hamjji-intern.svg', alt: '콧물 흘리는 인턴 햄쮜' },
-  사원: { src: './assets/hamjji-staff.svg', alt: '기본 사원 햄쮜' },
-  팀장: { src: './assets/hamjji-manager.svg', alt: '커피를 마시는 팀장 햄쮜' },
-  본부장: { src: './assets/hamjji-director.svg', alt: '다크써클이 있는 본부장 햄쮜' },
-  CEO: { src: './assets/hamjji-ceo.svg', alt: '돈 많아 보이는 CEO 햄쮜' },
+  인턴: { src: './assets/hamjji-intern.svg', alt: '단순 도트 인턴 캐릭터' },
+  사원: { src: './assets/hamjji-staff.svg', alt: '조금 회사원 형태를 갖춘 사원 도트 캐릭터' },
+  팀장: { src: './assets/hamjji-manager.svg', alt: '반쯤 사람 형태가 된 팀장 도트 캐릭터' },
+  본부장: { src: './assets/hamjji-director.svg', alt: '정장 형태가 뚜렷한 본부장 도트 캐릭터' },
+  CEO: { src: './assets/hamjji-ceo.svg', alt: '완성형 사람 실루엣의 CEO 도트 캐릭터' },
 };
 
 const els = {
