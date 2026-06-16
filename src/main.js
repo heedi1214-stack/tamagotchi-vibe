@@ -11,23 +11,24 @@ import {
   tickState,
 } from './gameLogic.js';
 
-const STORAGE_KEY = 'office-hamster-state-v1';
-const CLOCK_KEY = 'office-hamster-clock-v1';
+const STORAGE_KEY = 'office-hamjji-state-v2';
+const CLOCK_KEY = 'office-hamjji-clock-v2';
 
 const rankVisuals = {
-  인턴: '🐹',
-  사원: '🐹💼',
-  팀장: '🐹🧑‍💼',
-  본부장: '🐹👔',
-  CEO: '🐹👑',
+  인턴: `🐹💧\n코훌쩍 인턴햄`,
+  사원: `🐹💼\n기본 사원햄`,
+  팀장: `🐹☕\n커피수혈 팀장햄`,
+  본부장: `🐹🌙\n다크써클 본부장햄`,
+  CEO: `🐹👑💸\n돈많햄 CEO`,
 };
 
 const els = {
   notificationButton: document.querySelector('#notification-button'),
   resetButton: document.querySelector('#reset-button'),
   avatar: document.querySelector('#hamster-avatar'),
-  badge: document.querySelector('#hamster-badge'),
   name: document.querySelector('#hamster-name'),
+  nameInput: document.querySelector('#hamster-name-input'),
+  saveNameButton: document.querySelector('#save-name-button'),
   role: document.querySelector('#hamster-role'),
   xp: document.querySelector('#hamster-xp'),
   workMinutes: document.querySelector('#hamster-work-minutes'),
@@ -52,6 +53,9 @@ const els = {
   eventTitle: document.querySelector('#event-title'),
   eventBody: document.querySelector('#event-body'),
   eventRewardButton: document.querySelector('#event-reward-button'),
+  quickLunchButton: document.querySelector('#quick-lunch-button'),
+  quickWaterButton: document.querySelector('#quick-water-button'),
+  quickWorkButton: document.querySelector('#quick-work-button'),
 };
 
 function loadState() {
@@ -116,18 +120,18 @@ function showNotification(title, body) {
 
 function updateNotificationButton() {
   if (!('Notification' in window)) {
-    els.notificationButton.textContent = '이 브라우저는 알림 미지원';
+    els.notificationButton.textContent = '알림X';
     els.notificationButton.disabled = true;
     return;
   }
 
   if (Notification.permission === 'granted') {
-    els.notificationButton.textContent = '알림 권한 허용됨';
+    els.notificationButton.textContent = '알림ON';
     els.notificationButton.disabled = true;
     return;
   }
 
-  els.notificationButton.textContent = '알림 권한 켜기';
+  els.notificationButton.textContent = '알림';
   els.notificationButton.disabled = false;
 }
 
@@ -141,7 +145,7 @@ function renderLunchOptions() {
 
 function renderWaterOptions() {
   els.waterIntervalSelect.innerHTML = WATER_INTERVAL_OPTIONS
-    .map((hours) => `<option value="${hours}">${hours}시간마다</option>`)
+    .map((hours) => `<option value="${hours}">${hours}시간</option>`)
     .join('');
   els.waterIntervalSelect.value = String(state.waterIntervalHours);
 }
@@ -150,7 +154,7 @@ function renderEvent() {
   const event = uiState.activeEvent;
   if (!event) {
     els.eventTitle.textContent = '아직 이벤트가 없어요';
-    els.eventBody.textContent = '업무를 하거나 햄스터를 챙기다 보면 랜덤 칭찬이나 미션이 등장합니다.';
+    els.eventBody.textContent = '업무를 하거나 햄쮜를 챙기다 보면 랜덤 칭찬이나 미션이 등장합니다.';
     els.eventRewardButton.disabled = true;
     return;
   }
@@ -162,17 +166,17 @@ function renderEvent() {
 
 function updateNextWaterReminderText() {
   const nextAt = new Date(uiState.lastWaterReminderAt + state.waterIntervalHours * 60 * 60 * 1000);
-  els.nextWaterReminder.textContent = `다음 물 알림 예정: ${nextAt.toLocaleTimeString('ko-KR', { hour: '2-digit', minute: '2-digit' })}`;
+  els.nextWaterReminder.textContent = `다음 물 알림 ${nextAt.toLocaleTimeString('ko-KR', { hour: '2-digit', minute: '2-digit' })}`;
 }
 
 function render() {
   els.avatar.textContent = rankVisuals[state.role] || '🐹';
-  els.badge.textContent = state.role;
   els.name.textContent = state.name;
   els.role.textContent = state.role;
   els.xp.textContent = String(state.xp);
   els.workMinutes.textContent = formatMinutes(state.workMinutes);
   els.message.textContent = state.message;
+  els.nameInput.value = state.name;
 
   els.hungerBar.value = state.hunger;
   els.hungerValue.textContent = String(state.hunger);
@@ -218,9 +222,9 @@ function handleLunchReminder(now) {
   const todayKey = now.toISOString().slice(0, 10);
 
   if (now >= reminder && uiState.lunchReminderSentForDate !== todayKey) {
-    showNotification('몽실햄이 배고파요!', `${state.lunchTime} 점심 5분 전이에요. 룰렛을 돌려 메뉴를 골라 주세요.`);
+    showNotification(`${state.name} 배고파요!`, `${state.lunchTime} 점심 5분 전이에요. 룰렛을 돌려 메뉴를 골라 주세요.`);
     uiState.lunchReminderSentForDate = todayKey;
-    state.message = '곧 점심시간이에요! 몽실햄이 도시락을 기다리고 있어요.';
+    state.message = '곧 점심시간! 도시락 생각에 햄쮜 눈이 반짝여요.';
     render();
   }
 }
@@ -229,9 +233,9 @@ function handleWaterReminder(now) {
   const elapsed = now.getTime() - uiState.lastWaterReminderAt;
   const interval = state.waterIntervalHours * 60 * 60 * 1000;
   if (elapsed >= interval) {
-    showNotification('물 마실 시간이에요!', `${state.waterIntervalHours}시간이 지났어요. 몽실햄에게 물을 주세요.`);
+    showNotification('물 마실 시간!', `${state.name}에게 물 한 잔을 주세요.`);
     uiState.lastWaterReminderAt = now.getTime();
-    state.message = '수분 보충 시간이 왔어요! 물 한 잔 부탁해요.';
+    state.message = '수분 충전 시간이 왔어요!';
     render();
   }
 }
@@ -273,6 +277,52 @@ function handleWorkTimerTick() {
   render();
 }
 
+function saveHamsterName() {
+  const nextName = els.nameInput.value.trim();
+  if (!nextName) {
+    state.message = '이름을 한 글자 이상 입력해 주세요.';
+    render();
+    return;
+  }
+
+  updateState({
+    ...state,
+    name: nextName,
+    message: `${nextName}(으)로 이름을 바꿨어요!`,
+  });
+}
+
+function spinLunchRoulette() {
+  uiState.selectedLunch = chooseRandomLunch();
+  state.message = `${uiState.selectedLunch.cuisine} 메뉴 ${uiState.selectedLunch.menu} 당첨! ${state.name} 기분이 좋아 보여요.`;
+  maybeSpawnEvent();
+  render();
+}
+
+function feedSelectedLunch() {
+  if (!uiState.selectedLunch) {
+    state.message = '먼저 점심 룰렛을 돌려 주세요!';
+    render();
+    return;
+  }
+
+  updateState(giveLunch(state, uiState.selectedLunch.menu));
+  maybeSpawnEvent();
+}
+
+function waterHamster() {
+  updateState(drinkWater(state));
+  uiState.lastWaterReminderAt = Date.now();
+  maybeSpawnEvent(0.25);
+}
+
+function startWork() {
+  uiState.timerRunning = true;
+  uiState.lastWorkTickAt = Date.now();
+  state.message = '업무 시작! 햄쮜가 키보드를 두드리기 시작했어요.';
+  render();
+}
+
 els.notificationButton.addEventListener('click', requestNotificationPermission);
 
 els.resetButton.addEventListener('click', () => {
@@ -288,6 +338,11 @@ els.resetButton.addEventListener('click', () => {
   render();
 });
 
+els.saveNameButton.addEventListener('click', saveHamsterName);
+els.nameInput.addEventListener('keydown', (event) => {
+  if (event.key === 'Enter') saveHamsterName();
+});
+
 els.lunchTimeSelect.addEventListener('change', (event) => {
   updateState({
     ...state,
@@ -296,23 +351,8 @@ els.lunchTimeSelect.addEventListener('change', (event) => {
   });
 });
 
-els.lunchRouletteButton.addEventListener('click', () => {
-  uiState.selectedLunch = chooseRandomLunch();
-  state.message = `${uiState.selectedLunch.cuisine} 메뉴 ${uiState.selectedLunch.menu} 당첨! 몽실햄이 좋아해요.`;
-  maybeSpawnEvent();
-  render();
-});
-
-els.feedLunchButton.addEventListener('click', () => {
-  if (!uiState.selectedLunch) {
-    state.message = '먼저 점심 룰렛을 돌려 주세요!';
-    render();
-    return;
-  }
-
-  updateState(giveLunch(state, uiState.selectedLunch.menu));
-  maybeSpawnEvent();
-});
+els.lunchRouletteButton.addEventListener('click', spinLunchRoulette);
+els.feedLunchButton.addEventListener('click', feedSelectedLunch);
 
 els.waterIntervalSelect.addEventListener('change', (event) => {
   updateState({
@@ -324,23 +364,13 @@ els.waterIntervalSelect.addEventListener('change', (event) => {
   render();
 });
 
-els.drinkWaterButton.addEventListener('click', () => {
-  updateState(drinkWater(state));
-  uiState.lastWaterReminderAt = Date.now();
-  maybeSpawnEvent(0.25);
-});
-
-els.startWorkButton.addEventListener('click', () => {
-  uiState.timerRunning = true;
-  uiState.lastWorkTickAt = Date.now();
-  state.message = '업무 시작! 몽실햄이 집중 모드에 들어갔어요.';
-  render();
-});
+els.drinkWaterButton.addEventListener('click', waterHamster);
+els.startWorkButton.addEventListener('click', startWork);
 
 els.pauseWorkButton.addEventListener('click', () => {
   uiState.timerRunning = false;
   uiState.lastWorkTickAt = null;
-  state.message = '잠깐 쉬는 중이에요. 다시 시작하면 이어서 측정돼요.';
+  state.message = '잠깐 쉬는 중! 다시 누르면 이어서 일해요.';
   render();
 });
 
@@ -358,6 +388,10 @@ els.eventRewardButton.addEventListener('click', () => {
   uiState.activeEvent = null;
   render();
 });
+
+els.quickLunchButton.addEventListener('click', spinLunchRoulette);
+els.quickWaterButton.addEventListener('click', waterHamster);
+els.quickWorkButton.addEventListener('click', startWork);
 
 render();
 setInterval(() => {
