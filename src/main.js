@@ -15,11 +15,11 @@ const STORAGE_KEY = 'office-hamjji-state-v2';
 const CLOCK_KEY = 'office-hamjji-clock-v2';
 
 const rankVisuals = {
-  인턴: `🐹💧\n코훌쩍 인턴햄`,
-  사원: `🐹💼\n기본 사원햄`,
-  팀장: `🐹☕\n커피수혈 팀장햄`,
-  본부장: `🐹🌙\n다크써클 본부장햄`,
-  CEO: `🐹👑💸\n돈많햄 CEO`,
+  인턴: { src: './assets/hamjji-intern.svg', alt: '콧물 흘리는 인턴 햄쮜' },
+  사원: { src: './assets/hamjji-staff.svg', alt: '기본 사원 햄쮜' },
+  팀장: { src: './assets/hamjji-manager.svg', alt: '커피를 마시는 팀장 햄쮜' },
+  본부장: { src: './assets/hamjji-director.svg', alt: '다크써클이 있는 본부장 햄쮜' },
+  CEO: { src: './assets/hamjji-ceo.svg', alt: '돈 많아 보이는 CEO 햄쮜' },
 };
 
 const els = {
@@ -170,7 +170,9 @@ function updateNextWaterReminderText() {
 }
 
 function render() {
-  els.avatar.textContent = rankVisuals[state.role] || '🐹';
+  const visual = rankVisuals[state.role] || rankVisuals.사원;
+  els.avatar.src = visual.src;
+  els.avatar.alt = visual.alt;
   els.name.textContent = state.name;
   els.role.textContent = state.role;
   els.xp.textContent = String(state.xp);
