@@ -26,6 +26,9 @@ const els = {
   notificationButton: document.querySelector('#notification-button'),
   resetButton: document.querySelector('#reset-button'),
   avatar: document.querySelector('#hamster-avatar'),
+  previewStatus: document.querySelector('#preview-status'),
+  previewResetButton: document.querySelector('#preview-reset-button'),
+  previewButtons: [...document.querySelectorAll('.preview-button')],
   name: document.querySelector('#hamster-name'),
   nameInput: document.querySelector('#hamster-name-input'),
   saveNameButton: document.querySelector('#save-name-button'),
@@ -92,6 +95,7 @@ function loadClockState() {
 
 let state = loadState();
 let uiState = loadClockState();
+let previewRole = null;
 
 function saveAll() {
   localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
@@ -169,12 +173,24 @@ function updateNextWaterReminderText() {
   els.nextWaterReminder.textContent = `다음 물 알림 ${nextAt.toLocaleTimeString('ko-KR', { hour: '2-digit', minute: '2-digit' })}`;
 }
 
+function renderPreviewControls(activeRole) {
+  els.previewButtons.forEach((button) => {
+    const isActive = button.dataset.previewRank === activeRole;
+    button.classList.toggle('is-active', isActive);
+  });
+
+  els.previewStatus.textContent = previewRole
+    ? `${previewRole} 미리보기 보는 중`
+    : '현재 성장 보기';
+}
+
 function render() {
-  const visual = rankVisuals[state.role] || rankVisuals.사원;
+  const displayRole = previewRole || state.role;
+  const visual = rankVisuals[displayRole] || rankVisuals.사원;
   els.avatar.src = visual.src;
   els.avatar.alt = visual.alt;
   els.name.textContent = state.name;
-  els.role.textContent = state.role;
+  els.role.textContent = displayRole;
   els.xp.textContent = String(state.xp);
   els.workMinutes.textContent = formatMinutes(state.workMinutes);
   els.message.textContent = state.message;
@@ -197,6 +213,7 @@ function render() {
   renderEvent();
   updateNextWaterReminderText();
   updateNotificationButton();
+  renderPreviewControls(displayRole);
   saveAll();
 }
 
@@ -325,6 +342,18 @@ function startWork() {
   render();
 }
 
+function setPreviewRole(role) {
+  previewRole = role;
+  state.message = `${role} 단계 모습을 미리 보고 있어요.`;
+  render();
+}
+
+function clearPreviewRole() {
+  previewRole = null;
+  state.message = '현재 성장 단계로 돌아왔어요.';
+  render();
+}
+
 els.notificationButton.addEventListener('click', requestNotificationPermission);
 
 els.resetButton.addEventListener('click', () => {
@@ -344,6 +373,14 @@ els.saveNameButton.addEventListener('click', saveHamsterName);
 els.nameInput.addEventListener('keydown', (event) => {
   if (event.key === 'Enter') saveHamsterName();
 });
+
+els.previewButtons.forEach((button) => {
+  button.addEventListener('click', () => {
+    setPreviewRole(button.dataset.previewRank);
+  });
+});
+
+els.previewResetButton.addEventListener('click', clearPreviewRole);
 
 els.lunchTimeSelect.addEventListener('change', (event) => {
   updateState({

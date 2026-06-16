@@ -116,7 +116,9 @@ h1 {
 .pet-zone,
 .mini-button-row,
 .device-buttons,
-.screen-grid {
+.screen-grid,
+.preview-header,
+.preview-buttons {
   display: grid;
   gap: 10px;
 }
@@ -191,10 +193,32 @@ h1 {
 
 .screen-message,
 .result-box,
-.event-card {
+.event-card,
+.preview-panel {
   border: 2px solid rgba(37, 48, 31, 0.3);
   padding: 8px;
   background: rgba(255,255,255,0.12);
+}
+
+.preview-header {
+  grid-template-columns: 1fr auto;
+  align-items: center;
+  margin-bottom: 8px;
+}
+
+.preview-buttons {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  margin-bottom: 8px;
+}
+
+.preview-status {
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.preview-button.is-active {
+  background: rgba(255,255,255,0.55);
+  border-color: var(--pixel);
 }
 
 .name-box,
@@ -317,7 +341,12 @@ progress::-webkit-progress-value {
   .pet-zone,
   .screen-grid,
   .mini-button-row,
-  .inline-controls {
+  .inline-controls,
+  .preview-buttons {
+    grid-template-columns: 1fr;
+  }
+
+  .preview-header {
     grid-template-columns: 1fr;
   }
 

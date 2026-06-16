@@ -43,6 +43,22 @@
 
             <p id="hamster-message" class="screen-message">출근 완료! 오늘도 몽실햄과 화이팅해요.</p>
 
+            <section class="screen-panel preview-panel">
+              <div class="preview-header">
+                <h2>직급 미리보기</h2>
+                <span id="preview-status" class="preview-status">현재 성장 보기</span>
+              </div>
+              <div class="preview-buttons" role="group" aria-label="직급 미리보기 버튼">
+                <button class="tiny-button preview-button" data-preview-rank="인턴">인턴</button>
+                <button class="tiny-button preview-button" data-preview-rank="사원">사원</button>
+                <button class="tiny-button preview-button" data-preview-rank="팀장">팀장</button>
+                <button class="tiny-button preview-button" data-preview-rank="본부장">본부장</button>
+                <button class="tiny-button preview-button" data-preview-rank="CEO">CEO</button>
+                <button id="preview-reset-button" class="tiny-button">미리보기 종료</button>
+              </div>
+              <p class="mini-text">버튼을 누르면 현재 저장값은 유지한 채 캐릭터 모습만 미리 볼 수 있어요.</p>
+            </section>
+
             <div class="name-box">
               <label class="pixel-label" for="hamster-name-input">이름 변경</label>
               <div class="inline-controls">
@@ -122,7 +138,7 @@
       </section>
 
       <section class="guide-strip">
-        <p>인턴=말랑 도트 · 사원=회사원 새싹 · 팀장=반인반도트 · 본부장=정장형 · CEO=완성형</p>
+        <p>인턴=도트 생물 · 사원=셔츠 등장 · 팀장=반인형 · 본부장=정장형 · CEO=완성형</p>
       </section>
     </main>
 
