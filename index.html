@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>회사원 햄스터 다마고치</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <main class="app-shell">
+      <section class="card hero-card">
+        <div>
+          <p class="eyebrow">Office Hamster Tamagotchi</p>
+          <h1>회사원 햄스터 다마고치</h1>
+          <p class="subtitle">점심, 물, 업무 시간을 챙기며 몽실햄을 CEO까지 승진시켜 주세요.</p>
+        </div>
+        <div class="hero-actions">
+          <button id="notification-button" class="secondary-button">알림 권한 켜기</button>
+          <button id="reset-button" class="danger-button">처음부터 다시</button>
+        </div>
+      </section>
+
+      <section class="card mascot-card">
+        <div class="mascot-layout">
+          <div class="mascot-visual-wrap">
+            <div id="hamster-avatar" class="mascot-avatar" aria-live="polite">🐹</div>
+            <div id="hamster-badge" class="hamster-badge">인턴</div>
+          </div>
+          <div class="mascot-copy">
+            <p class="hamster-name">이름: <strong id="hamster-name">몽실햄</strong></p>
+            <p>현재 직급: <strong id="hamster-role">인턴</strong></p>
+            <p>XP: <strong id="hamster-xp">0</strong></p>
+            <p>누적 업무 시간: <strong id="hamster-work-minutes">0분</strong></p>
+            <p id="hamster-message" class="message-box">출근 완료! 오늘도 몽실햄과 화이팅해요.</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="card status-card">
+        <h2>상태</h2>
+        <div class="meter-list">
+          <label>
+            <span>🍱 배부름</span>
+            <progress id="hunger-bar" max="100" value="72"></progress>
+            <strong id="hunger-value">72</strong>
+          </label>
+          <label>
+            <span>💧 수분</span>
+            <progress id="hydration-bar" max="100" value="68"></progress>
+            <strong id="hydration-value">68</strong>
+          </label>
+          <label>
+            <span>⚡ 컨디션</span>
+            <progress id="energy-bar" max="100" value="78"></progress>
+            <strong id="energy-value">78</strong>
+          </label>
+        </div>
+      </section>
+
+      <section class="grid-two">
+        <section class="card">
+          <div class="section-header">
+            <h2>점심 관리</h2>
+            <span class="emoji-chip">🍱🎡</span>
+          </div>
+          <label class="field-label" for="lunch-time-select">점심시간</label>
+          <select id="lunch-time-select"></select>
+          <p class="helper-text">설정 시간 5분 전에 햄스터가 배고프다고 알려드립니다.</p>
+
+          <div class="roulette-box">
+            <button id="lunch-roulette-button">점심 룰렛 돌리기</button>
+            <p id="lunch-result" class="roulette-result">아직 메뉴를 뽑지 않았어요.</p>
+            <button id="feed-lunch-button" class="secondary-button">이 메뉴 먹이기</button>
+          </div>
+        </section>
+
+        <section class="card">
+          <div class="section-header">
+            <h2>물 마시기</h2>
+            <span class="emoji-chip">💧🫗</span>
+          </div>
+          <label class="field-label" for="water-interval-select">알림 간격</label>
+          <select id="water-interval-select"></select>
+          <p id="next-water-reminder" class="helper-text">다음 물 알림을 계산 중입니다.</p>
+          <button id="drink-water-button">물 마시기</button>
+        </section>
+      </section>
+
+      <section class="grid-two">
+        <section class="card">
+          <div class="section-header">
+            <h2>업무 타이머</h2>
+            <span class="emoji-chip">💼⏱️</span>
+          </div>
+          <p id="work-timer" class="timer-display">00:00:00</p>
+          <div class="button-row">
+            <button id="start-work-button">시작</button>
+            <button id="pause-work-button" class="secondary-button">일시정지</button>
+            <button id="reset-work-button" class="ghost-button">타이머 리셋</button>
+          </div>
+          <p class="helper-text">업무 1시간마다 XP를 획득합니다.</p>
+        </section>
+
+        <section class="card">
+          <div class="section-header">
+            <h2>깜짝 이벤트</h2>
+            <span class="emoji-chip">✨🐹</span>
+          </div>
+          <div id="event-card" class="event-card">
+            <h3 id="event-title">아직 이벤트가 없어요</h3>
+            <p id="event-body">업무를 하거나 햄스터를 챙기다 보면 랜덤 칭찬이나 미션이 등장합니다.</p>
+            <button id="event-reward-button" class="secondary-button" disabled>이벤트 보상 받기</button>
+          </div>
+        </section>
+      </section>
+
+      <section class="card guide-card">
+        <h2>승진 가이드</h2>
+        <ul class="rank-guide">
+          <li>인턴: XP 0~24</li>
+          <li>사원: XP 25~54</li>
+          <li>팀장: XP 55~99</li>
+          <li>본부장: XP 100~159</li>
+          <li>CEO: XP 160+</li>
+        </ul>
+      </section>
+    </main>
+
+    <script type="module" src="./src/main.js"></script>
+  </body>
+</html>
