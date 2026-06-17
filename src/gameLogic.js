@@ -1,6 +1,6 @@
 const clamp = (value, min = 0, max = 100) => Math.max(min, Math.min(max, value));
 
-export const RANKS = ['인턴', '사원', '팀장', '본부장', 'CEO'];
+export const RANKS = ['인턴', '사원', '팀장', 'CEO'];
 export const WATER_INTERVAL_OPTIONS = [1, 2, 3, 4];
 export const LUNCH_MENUS = {
   한식: ['김치찌개', '비빔밥', '제육볶음', '된장찌개'],
@@ -37,11 +37,57 @@ export function getLunchTimeOptions() {
 }
 
 export function getRankFromXp(xp) {
-  if (xp >= 160) return 'CEO';
-  if (xp >= 100) return '본부장';
+  if (xp >= 100) return 'CEO';
   if (xp >= 55) return '팀장';
   if (xp >= 25) return '사원';
   return '인턴';
+}
+
+export function getPromotionScreenEffect(previousRole, nextRole) {
+  const previousIndex = RANKS.indexOf(previousRole);
+  const nextIndex = RANKS.indexOf(nextRole);
+
+  if (previousIndex === -1 || nextIndex === -1 || nextIndex <= previousIndex) return null;
+
+  return {
+    kind: 'promotion',
+    emoji: '🎉',
+    title: `${nextRole} 승진!`,
+    body: '레벨 업을 축하해요! 햄쮜가 한 단계 성장했어요.',
+  };
+}
+
+export function buildEventScreenEffect(event) {
+  if (!event) return null;
+
+  return {
+    kind: 'event',
+    emoji: '✨',
+    title: '깜짝 이벤트',
+    body: `${event.title} · ${event.body}`,
+  };
+}
+
+export function createEventProgress(event) {
+  if (!event) return null;
+  if (event.title === '수분 보너스 미션') {
+    return { kind: 'drink-water', completed: false };
+  }
+  if (event.title === '미니 집중 챌린지') {
+    return { kind: 'work-minutes', completedMinutes: 0, requiredMinutes: 10 };
+  }
+  return { kind: 'instant' };
+}
+
+export function canClaimEventReward(event, progress) {
+  if (!event) return false;
+  const requirement = progress ?? createEventProgress(event);
+  if (!requirement || requirement.kind === 'instant') return true;
+  if (requirement.kind === 'drink-water') return requirement.completed === true;
+  if (requirement.kind === 'work-minutes') {
+    return (requirement.completedMinutes ?? 0) >= (requirement.requiredMinutes ?? 0);
+  }
+  return false;
 }
 
 export function createPetState() {
@@ -60,11 +106,20 @@ export function createPetState() {
   };
 }
 
-function withRank(state) {
-  return {
-    ...state,
-    role: getRankFromXp(state.xp),
+export function normalizePetState(savedState = {}) {
+  const mergedState = {
+    ...createPetState(),
+    ...savedState,
   };
+
+  return {
+    ...mergedState,
+    role: getRankFromXp(mergedState.xp),
+  };
+}
+
+function withRank(state) {
+  return normalizePetState(state);
 }
 
 export function tickState(currentState, hours = 1) {

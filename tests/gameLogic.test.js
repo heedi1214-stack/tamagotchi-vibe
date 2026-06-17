@@ -4,11 +4,16 @@ import {
   LUNCH_MENUS,
   RANKS,
   WATER_INTERVAL_OPTIONS,
+  buildEventScreenEffect,
+  canClaimEventReward,
+  createEventProgress,
   createPetState,
   drinkWater,
+  getPromotionScreenEffect,
   getRankFromXp,
   giveLunch,
   maybeCreateRandomEvent,
+  normalizePetState,
   tickState,
   awardWorkXp,
   getLunchTimeOptions,
@@ -80,9 +85,17 @@ test('getRankFromXp promotes the hamster through office ranks', () => {
   assert.equal(getRankFromXp(0), '인턴');
   assert.equal(getRankFromXp(25), '사원');
   assert.equal(getRankFromXp(60), '팀장');
-  assert.equal(getRankFromXp(110), '본부장');
+  assert.equal(getRankFromXp(110), 'CEO');
   assert.equal(getRankFromXp(170), 'CEO');
-  assert.deepEqual(RANKS, ['인턴', '사원', '팀장', '본부장', 'CEO']);
+  assert.deepEqual(RANKS, ['인턴', '사원', '팀장', 'CEO']);
+});
+
+test('normalizePetState recalculates saved legacy roles from xp', () => {
+  const normalized = normalizePetState({ ...createPetState(), xp: 110, role: '본부장' });
+
+  assert.equal(normalized.role, 'CEO');
+  assert.equal(normalized.xp, 110);
+  assert.equal(normalized.name, '몽실햄');
 });
 
 test('maybeCreateRandomEvent returns one of the recommended surprise events', () => {
@@ -94,6 +107,61 @@ test('maybeCreateRandomEvent returns one of the recommended surprise events', ()
     rewardXp: 3,
     type: 'mission',
   });
+});
+
+test('getPromotionScreenEffect returns a celebration effect only when the rank increases', () => {
+  assert.deepEqual(getPromotionScreenEffect('인턴', '사원'), {
+    kind: 'promotion',
+    emoji: '🎉',
+    title: '사원 승진!',
+    body: '레벨 업을 축하해요! 햄쮜가 한 단계 성장했어요.',
+  });
+
+  assert.equal(getPromotionScreenEffect('팀장', '팀장'), null);
+  assert.equal(getPromotionScreenEffect('CEO', '팀장'), null);
+});
+
+test('buildEventScreenEffect creates a tamagotchi screen notice for surprise events', () => {
+  assert.deepEqual(buildEventScreenEffect({
+    title: '미니 집중 챌린지',
+    body: '10분만 더 집중하면 간식 보상 대신 XP를 드릴게요!',
+    rewardXp: 4,
+    type: 'mission',
+  }), {
+    kind: 'event',
+    emoji: '✨',
+    title: '깜짝 이벤트',
+    body: '미니 집중 챌린지 · 10분만 더 집중하면 간식 보상 대신 XP를 드릴게요!',
+  });
+});
+
+test('event rewards are only claimable after the matching condition is actually completed', () => {
+  const complimentEvent = {
+    title: '칭찬 스티커 도착',
+    body: '오늘도 성실햄! 집중력이 반짝반짝 빛나고 있어요.',
+    rewardXp: 2,
+    type: 'compliment',
+  };
+  const waterMission = {
+    title: '수분 보너스 미션',
+    body: '지금 물 한 잔 마시면 보너스 XP 3을 드려요!',
+    rewardXp: 3,
+    type: 'mission',
+  };
+  const focusMission = {
+    title: '미니 집중 챌린지',
+    body: '10분만 더 집중하면 간식 보상 대신 XP를 드릴게요!',
+    rewardXp: 4,
+    type: 'mission',
+  };
+
+  assert.deepEqual(createEventProgress(waterMission), { kind: 'drink-water', completed: false });
+  assert.equal(canClaimEventReward(complimentEvent, createEventProgress(complimentEvent)), true);
+  assert.equal(canClaimEventReward(waterMission, createEventProgress(waterMission)), false);
+  assert.equal(canClaimEventReward(waterMission, { kind: 'drink-water', completed: true }), true);
+  assert.equal(canClaimEventReward(focusMission, createEventProgress(focusMission)), false);
+  assert.equal(canClaimEventReward(focusMission, { kind: 'work-minutes', completedMinutes: 9, requiredMinutes: 10 }), false);
+  assert.equal(canClaimEventReward(focusMission, { kind: 'work-minutes', completedMinutes: 10, requiredMinutes: 10 }), true);
 });
 
 test('lunch menus include four cuisine groups with actual menu names', () => {

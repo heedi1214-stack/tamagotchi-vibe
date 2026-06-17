@@ -3,145 +3,188 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>회사원 햄쮜</title>
-    <link rel="stylesheet" href="./styles.css" />
+    <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
+    <meta http-equiv="Pragma" content="no-cache" />
+    <meta http-equiv="Expires" content="0" />
+    <title>회사원 다마고치</title>
+    <link rel="stylesheet" href="./styles.css?v=20260617b" />
   </head>
   <body>
     <main class="page-shell">
       <header class="page-copy">
-        <p class="eyebrow">Office Hamjji</p>
-        <h1>회사원 햄쮜</h1>
+        <p class="eyebrow">Office Tamagotchi</p>
+        <h1>회사원 다마고치</h1>
         <p class="subtitle">인턴에서 CEO까지 승진하자!</p>
       </header>
 
-      <section class="device-wrap" aria-label="회사원 햄쮜 기기">
-        <div class="chain-deco" aria-hidden="true"></div>
-
+      <section class="device-wrap" aria-label="회사원 다마고치 기기">
         <div class="device-body">
+          <div class="device-pattern pattern-star" aria-hidden="true"></div>
+          <div class="device-pattern pattern-ribbon" aria-hidden="true"></div>
           <div class="device-highlight" aria-hidden="true"></div>
 
           <section class="lcd-screen">
-            <div class="screen-topbar">
-              <span class="screen-badge">회사원 햄쮜</span>
-              <div class="topbar-actions">
-                <button id="notification-button" class="tiny-button">알림</button>
-                <button id="reset-button" class="tiny-button">리셋</button>
-              </div>
+            <div class="screen-toolbar top-toolbar">
+              <button id="notification-button" class="icon-button status-button" title="알림 설정" aria-label="알림 설정">
+                <span class="icon-emoji">🔔</span>
+                <span class="button-label">알림</span>
+              </button>
+              <button id="lunch-roulette-button" class="icon-button" title="점심 룰렛" aria-label="점심 룰렛">
+                <span class="icon-emoji">🍽️</span>
+                <span class="button-label">점심</span>
+              </button>
+              <button id="drink-water-button" class="icon-button" title="물 마시기" aria-label="물 마시기">
+                <span class="icon-emoji">💧</span>
+                <span class="button-label">물</span>
+              </button>
+              <button id="start-work-button" class="icon-button" title="업무 시작" aria-label="업무 시작">
+                <span class="icon-emoji">💼</span>
+                <span class="button-label">업무</span>
+              </button>
             </div>
 
-            <div class="pet-zone">
+            <div class="screen-meta-row">
+              <p class="meta-chip">이름 <strong id="hamster-name">몽실햄</strong></p>
+              <p class="meta-chip">직급 <strong id="hamster-role">인턴</strong></p>
+              <p class="meta-chip">XP <strong id="hamster-xp">0</strong></p>
+              <p class="meta-chip timer-chip">업무 <strong id="screen-work-timer">00:00:00</strong></p>
+            </div>
+
+            <div class="pet-stage">
               <div class="hamster-frame" aria-live="polite">
-                <img id="hamster-avatar" class="hamster-sprite" src="./assets/hamjji-intern.svg" alt="인턴 햄쮜" />
-              </div>
-              <div class="pet-meta">
-                <p class="pixel-row">이름 <strong id="hamster-name">몽실햄</strong></p>
-                <p class="pixel-row">직급 <strong id="hamster-role">인턴</strong></p>
-                <p class="pixel-row">XP <strong id="hamster-xp">0</strong></p>
-                <p class="pixel-row">업무 <strong id="hamster-work-minutes">0분</strong></p>
+                <img id="hamster-avatar" class="hamster-sprite" src="./assets/hamjji-intern.png" alt="인턴 햄쮜" />
               </div>
             </div>
 
             <p id="hamster-message" class="screen-message">출근 완료! 오늘도 몽실햄과 화이팅해요.</p>
 
-            <section class="screen-panel preview-panel">
-              <div class="preview-header">
-                <h2>직급 미리보기</h2>
-                <span id="preview-status" class="preview-status">현재 성장 보기</span>
-              </div>
-              <div class="preview-buttons" role="group" aria-label="직급 미리보기 버튼">
-                <button class="tiny-button preview-button" data-preview-rank="인턴">인턴</button>
-                <button class="tiny-button preview-button" data-preview-rank="사원">사원</button>
-                <button class="tiny-button preview-button" data-preview-rank="팀장">팀장</button>
-                <button class="tiny-button preview-button" data-preview-rank="본부장">본부장</button>
-                <button class="tiny-button preview-button" data-preview-rank="CEO">CEO</button>
-                <button id="preview-reset-button" class="tiny-button">미리보기 종료</button>
-              </div>
-              <p class="mini-text">버튼을 누르면 현재 저장값은 유지한 채 캐릭터 모습만 미리 볼 수 있어요.</p>
-            </section>
-
-            <div class="name-box">
-              <label class="pixel-label" for="hamster-name-input">이름 변경</label>
-              <div class="inline-controls">
-                <input id="hamster-name-input" class="pixel-input" maxlength="10" placeholder="이름 입력" />
-                <button id="save-name-button" class="tiny-button">저장</button>
+            <div id="screen-effect" class="screen-effect" hidden>
+              <span id="screen-effect-emoji" class="screen-effect-emoji" aria-hidden="true">🎉</span>
+              <div class="screen-effect-copy">
+                <p id="screen-effect-title" class="screen-effect-title">사원 승진!</p>
+                <p id="screen-effect-body" class="screen-effect-body">레벨 업을 축하해요! 햄쮜가 한 단계 성장했어요.</p>
               </div>
             </div>
 
-            <section class="screen-panel">
-              <h2>상태</h2>
-              <div class="meter-list">
-                <label>
-                  <span>배부름</span>
-                  <progress id="hunger-bar" max="100" value="72"></progress>
-                  <strong id="hunger-value">72</strong>
-                </label>
-                <label>
-                  <span>수분</span>
-                  <progress id="hydration-bar" max="100" value="68"></progress>
-                  <strong id="hydration-value">68</strong>
-                </label>
-                <label>
-                  <span>컨디션</span>
-                  <progress id="energy-bar" max="100" value="78"></progress>
-                  <strong id="energy-value">78</strong>
-                </label>
-              </div>
-            </section>
+            <div id="screen-choice-row" class="screen-choice-row" hidden>
+              <button id="screen-confirm-yes" class="screen-choice-button" type="button">예</button>
+              <button id="screen-confirm-no" class="screen-choice-button" type="button">아니오</button>
+            </div>
 
-            <div class="screen-grid">
-              <section class="screen-panel">
-                <h2>점심</h2>
-                <label class="pixel-label" for="lunch-time-select">시간</label>
-                <select id="lunch-time-select" class="pixel-select"></select>
-                <p class="mini-text">5분 전에 배고프다고 알려드려요.</p>
-                <button id="lunch-roulette-button" class="pixel-button">룰렛 돌리기</button>
-                <p id="lunch-result" class="result-box">아직 메뉴를 뽑지 않았어요.</p>
-                <button id="feed-lunch-button" class="pixel-button alt">이 메뉴 먹기</button>
-              </section>
+            <div class="screen-toolbar bottom-toolbar" role="group" aria-label="직급 미리보기 버튼">
+              <button class="icon-button preview-button" data-preview-rank="인턴" title="인턴 미리보기" aria-label="인턴 미리보기">
+                <span class="icon-emoji">🐣</span>
+                <span class="button-label">인턴</span>
+              </button>
+              <button class="icon-button preview-button" data-preview-rank="사원" title="사원 미리보기" aria-label="사원 미리보기">
+                <span class="icon-emoji">👔</span>
+                <span class="button-label">사원</span>
+              </button>
+              <button class="icon-button preview-button" data-preview-rank="팀장" title="팀장 미리보기" aria-label="팀장 미리보기">
+                <span class="icon-emoji">🧑‍💼</span>
+                <span class="button-label">팀장</span>
+              </button>
+              <button class="icon-button preview-button" data-preview-rank="CEO" title="CEO 미리보기" aria-label="CEO 미리보기">
+                <span class="icon-emoji">👑</span>
+                <span class="button-label">CEO</span>
+              </button>
+            </div>
 
-              <section class="screen-panel">
-                <h2>물</h2>
-                <label class="pixel-label" for="water-interval-select">간격</label>
-                <select id="water-interval-select" class="pixel-select"></select>
-                <p id="next-water-reminder" class="mini-text">다음 물 알림을 계산 중입니다.</p>
-                <button id="drink-water-button" class="pixel-button">물 마시기</button>
-              </section>
-
-              <section class="screen-panel">
-                <h2>업무</h2>
-                <p id="work-timer" class="timer-display">00:00:00</p>
-                <div class="mini-button-row">
-                  <button id="start-work-button" class="pixel-button">시작</button>
-                  <button id="pause-work-button" class="pixel-button alt">일시정지</button>
-                  <button id="reset-work-button" class="pixel-button ghost">리셋</button>
-                </div>
-                <p class="mini-text">1시간마다 XP 획득</p>
-              </section>
-
-              <section class="screen-panel">
-                <h2>이벤트</h2>
-                <div id="event-card" class="event-card">
-                  <h3 id="event-title">아직 이벤트가 없어요</h3>
-                  <p id="event-body">업무를 하거나 햄쮜를 챙기다 보면 랜덤 칭찬이나 미션이 등장합니다.</p>
-                  <button id="event-reward-button" class="pixel-button alt" disabled>보상 받기</button>
-                </div>
-              </section>
+            <div class="preview-status-row">
+              <p id="preview-status" class="preview-status">현재 성장 보기</p>
+              <button id="preview-reset-button" class="tiny-button preview-reset-button" hidden>미리보기 종료</button>
             </div>
           </section>
 
-          <div class="device-buttons" aria-label="빠른 버튼">
-            <button id="quick-lunch-button" class="outer-button">A<br /><span>점심</span></button>
-            <button id="quick-water-button" class="outer-button">B<br /><span>물</span></button>
-            <button id="quick-work-button" class="outer-button">C<br /><span>업무</span></button>
+          <div class="egg-action-row" role="group" aria-label="업무 진행 제어 버튼">
+            <button id="egg-start-work-button" class="egg-action-button" type="button">업무 진행</button>
+            <button id="egg-pause-work-button" class="egg-action-button alt" type="button">업무 멈춤</button>
           </div>
+
         </div>
+
+        <aside class="feature-guide" aria-label="기능 안내">
+          <h2>기능 안내</h2>
+          <ul>
+            <li><strong>점심</strong> : 정해진 점심 시간 5분 전 알림을 주며, 메뉴도 추천해요.</li>
+            <li><strong>물</strong> : 정해진 시간마다 물 알림을 줘요.</li>
+            <li><strong>업무</strong> : 타이머를 켜고 일하면 업무 시간과 XP가 쌓여요.</li>
+          </ul>
+        </aside>
       </section>
 
-      <section class="guide-strip">
-        <p>인턴=도트 생물 · 사원=셔츠 등장 · 팀장=반인형 · 본부장=정장형 · CEO=완성형</p>
+      <section class="control-drawer" aria-label="세부 설정과 상태">
+        <section class="drawer-card compact-card name-card">
+          <div class="card-title-row">
+            <h2>이름 변경</h2>
+          </div>
+          <div class="inline-controls">
+            <input id="hamster-name-input" class="pixel-input" maxlength="10" placeholder="이름 입력" />
+            <button id="save-name-button" class="tiny-button">저장</button>
+          </div>
+        </section>
+
+        <section class="drawer-card compact-card status-card">
+          <div class="card-title-row">
+            <h2>상태</h2>
+            <button id="reset-button" class="tiny-button">전체 리셋</button>
+          </div>
+          <div class="meter-list">
+            <label>
+              <span>배부름</span>
+              <progress id="hunger-bar" max="100" value="72"></progress>
+              <strong id="hunger-value">72</strong>
+            </label>
+            <label>
+              <span>수분</span>
+              <progress id="hydration-bar" max="100" value="68"></progress>
+              <strong id="hydration-value">68</strong>
+            </label>
+            <label>
+              <span>컨디션</span>
+              <progress id="energy-bar" max="100" value="78"></progress>
+              <strong id="energy-value">78</strong>
+            </label>
+          </div>
+        </section>
+
+        <section class="drawer-grid settings-grid">
+          <section class="drawer-card compact-card">
+            <h2>점심 설정</h2>
+            <label class="pixel-label" for="lunch-time-select">점심 시간</label>
+            <select id="lunch-time-select" class="pixel-select"></select>
+            <p id="lunch-result" class="result-box">아직 메뉴를 뽑지 않았어요.</p>
+          </section>
+
+          <section class="drawer-card compact-card">
+            <h2>물 설정</h2>
+            <label class="pixel-label" for="water-interval-select">물 알림 간격</label>
+            <select id="water-interval-select" class="pixel-select"></select>
+            <p id="next-water-reminder" class="mini-text">다음 물 알림을 계산 중입니다.</p>
+          </section>
+        </section>
+
+        <section class="drawer-grid extras-grid">
+          <section class="drawer-card compact-card">
+            <h2>업무 타이머</h2>
+            <p id="work-timer" class="timer-display">00:00:00</p>
+            <div class="mini-button-row">
+              <button id="pause-work-button" class="pixel-button alt">일시정지</button>
+              <button id="reset-work-button" class="pixel-button ghost">타이머 리셋</button>
+            </div>
+          </section>
+
+          <section class="drawer-card compact-card event-card">
+            <div class="card-title-row">
+              <h2 id="event-title">아직 이벤트가 없어요</h2>
+              <button id="event-reward-button" class="pixel-button alt" disabled>보상 받기</button>
+            </div>
+            <p id="event-body">업무를 하거나 햄쮜를 챙기다 보면 랜덤 칭찬이나 미션이 등장합니다.</p>
+          </section>
+        </section>
       </section>
     </main>
 
-    <script type="module" src="./src/main.js"></script>
+    <script type="module" src="./src/main.js?v=20260617b"></script>
   </body>
 </html>
